@@ -1,0 +1,34 @@
+## The problem
+
+A valve and pipe stockist issues quotations, proformas, tax invoices and delivery challans for the same orders, each with GST worked out correctly, and hands a clean set of bills to the accountant every quarter. They needed one app for all of it.
+
+## What I built
+
+A billing app for Windows and Android that follows an order from first quote to final invoice, and shows the owner where the business stands.
+
+- **Home** opens on what needs doing today: quotations about to expire, bills not yet with the accountant, proformas waiting for an advance.
+- **Documents:** a quotation turns into a proforma, tax invoice or delivery challan with "Create as…", keeping every line.
+- **Live A4 preview:** the form sits on the left and the printed letterhead page on the right, filling in as you type.
+- **Reports:** sales by month and by state, conversion from quotation to order, and who still owes an advance.
+
+## Decisions
+
+### Tax worked out from the customer, not typed
+
+Picking a product brings its size, HSN code and last rate. CGST and SGST, rounding and the total in words are calculated; a customer in another state turns the tax into a single IGST line.
+
+### Numbering by financial year
+
+Each new document takes the next number in the current year's series, so the books line up with how the accountant files them.
+
+### GST handover by quarter
+
+Bills not yet sent to the accountant are filtered quarter by quarter. Uploading the quarter's GST challan marks its bills as paid.
+
+### Nothing gets lost
+
+Every document is backed up to Google Drive and kept in step across devices, with a copy of every PDF in a folder on the PC. Deleted documents wait in a recycle bin for 30 days.
+
+### Built for daily use
+
+Keyboard shortcuts cover the jobs done every day, and the app checks for updates and shows every device that is in sync. It has been in daily use since launch and is now on version 5.2.

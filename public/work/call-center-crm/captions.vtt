@@ -1,0 +1,117 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:03.800
+InitCore CRM: software for running an outbound call centre.
+
+2
+00:00:04.200 --> 00:00:08.600
+The owner's dashboard: total sales, paid customers, new leads and attendance.
+
+3
+00:00:08.600 --> 00:00:13.200
+Today's sales, this month's sales, and sales by team leader.
+
+4
+00:00:13.200 --> 00:00:17.600
+The chart shows the sales for each day of the last month.
+
+5
+00:00:22.567 --> 00:00:26.567
+A new lead sheet arrives as a CSV or Excel file.
+
+6
+00:00:26.567 --> 00:00:35.567
+Match each column to a lead field. Nothing is saved until you confirm.
+
+7
+00:00:35.567 --> 00:00:41.567
+Import. Numbers already in the system are updated, not added twice.
+
+8
+00:00:41.567 --> 00:00:47.767
+The new leads are in the list, ready to share out.
+
+9
+00:00:50.133 --> 00:00:55.533
+Tick the fresh leads and pick a team.
+
+10
+00:00:55.533 --> 00:01:01.033
+Proceed. Each lead's history records who assigned it, and when.
+
+11
+00:01:04.267 --> 00:01:08.667
+An agent finishes a call and opens the lead.
+
+12
+00:01:08.667 --> 00:01:14.267
+Connected, call back with a presentation. Reminder in 1 day, 2 hours.
+
+13
+00:01:14.267 --> 00:01:18.667
+A remark, so the next call starts where this one stopped.
+
+14
+00:01:18.667 --> 00:01:22.367
+The reminder now counts down on the lead.
+
+15
+00:01:25.867 --> 00:01:31.067
+The Monitor shows who is on break right now.
+
+16
+00:01:31.067 --> 00:01:36.267
+An agent starts a break. The card appears, with no refresh.
+
+17
+00:01:36.267 --> 00:01:38.667
+Break over: the card goes.
+
+18
+00:01:41.633 --> 00:01:46.433
+A payment is in. The owner ticks it and clicks Verify Customer.
+
+19
+00:01:46.433 --> 00:01:53.533
+The invoice PDF is created straight away, ready to download.
+
+20
+00:01:56.567 --> 00:02:01.967
+Company details, GSTIN, the tax split and the amount in words.
+
+21
+00:02:01.967 --> 00:02:07.267
+Package and service dates come from the payment record.
+
+22
+00:02:10.667 --> 00:02:15.267
+Sales ranks agents against their monthly target.
+
+23
+00:02:15.267 --> 00:02:19.367
+With leads, conversion rate and invoices for each agent.
+
+24
+00:02:22.200 --> 00:02:27.000
+Attendance comes from login and logout. Break time is subtracted.
+
+25
+00:02:27.000 --> 00:02:31.200
+Every day shows login, logout, breaks and the day's status.
+
+26
+00:02:33.833 --> 00:02:38.633
+Reports: pick a team leader, then an agent.
+
+27
+00:02:38.633 --> 00:02:43.233
+See how that agent's calls ended, outcome by outcome.
+
+28
+00:02:43.633 --> 00:02:51.133
+Analytics: revenue, invoices, customers, leads, complaints and attendance.
+
+29
+00:02:53.967 --> 00:02:57.467
+Built by InitCore. See the case study at initcore.in.
