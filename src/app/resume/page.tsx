@@ -20,7 +20,7 @@ export default function ResumePage() {
   return (
     <div className="relative isolate pt-8 sm:pt-12 print:pt-0">
       <div aria-hidden className="dot-grid fade-mask absolute inset-x-0 top-0 -z-10 h-[420px] print:hidden" />
-      <Container className="max-w-[920px] print:max-w-none print:px-0">
+      <Container className="print:max-w-none print:px-0">
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between print:hidden">
           <div>
             <h1 className="text-[2.5rem] leading-[1] font-semibold tracking-[-0.04em] sm:text-[3.25rem]">Resume</h1>
@@ -38,7 +38,7 @@ export default function ResumePage() {
 
         <article
           aria-label="Resume of Hamza Khan"
-          className="rounded-2xl border border-border/80 bg-card px-6 py-8 shadow-soft sm:px-12 sm:py-12 print:rounded-none print:border-0 print:p-0 print:shadow-none print:[&_*]:leading-snug!"
+          className="rounded-2xl border border-border/80 bg-card px-6 py-8 shadow-soft sm:px-12 sm:py-12 lg:px-16 lg:py-14 print:rounded-none print:border-0 print:p-0 print:shadow-none print:[&_*]:leading-snug!"
         >
           <header className="border-b border-border/70 pb-6 print:pb-3">
             <p className="font-display text-[2rem] leading-none font-semibold tracking-[-0.03em] text-foreground sm:text-[2.5rem] print:text-[20pt]">
@@ -153,7 +153,7 @@ export default function ResumePage() {
 
 function ResumeSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-3 border-b border-border/70 py-6 text-[0.9375rem] last:border-b-0 last:pb-0 md:grid-cols-[9rem_1fr] md:gap-8 print:grid-cols-[6.5rem_1fr] print:gap-4 print:py-1.5 print:text-[8.6pt]">
+    <section className="grid gap-3 border-b border-border/70 py-6 text-[0.9375rem] last:border-b-0 last:pb-0 md:grid-cols-[9rem_1fr] md:gap-8 lg:grid-cols-[13rem_1fr] lg:gap-12 print:grid-cols-[6.5rem_1fr] print:gap-4 print:py-1.5 print:text-[8.6pt]">
       <h2 className="text-[0.9375rem] font-semibold text-primary print:text-[9.5pt]">{title}</h2>
       <div className="min-w-0">{children}</div>
     </section>
