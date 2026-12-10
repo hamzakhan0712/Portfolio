@@ -18,7 +18,7 @@ export function FooterCta() {
   if (pathname === "/") return null;
   return (
     <Container className="pt-10">
-      <div className="flex flex-col gap-6 rounded-2xl bg-primary p-7 text-white sm:p-10 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-6 rounded-2xl bg-brand p-7 text-white sm:p-10 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="text-2xl font-semibold tracking-tight text-white sm:text-[1.75rem]">
             Looking for a backend engineer?

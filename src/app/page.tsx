@@ -3,6 +3,7 @@ import {
   ContactSection,
   ExperienceSection,
   SkillsSection,
+  TestimonialsSection,
   WorkSection,
 } from "@/components/home/sections";
 import { site } from "@/lib/site";
@@ -31,6 +32,7 @@ export default function HomePage() {
       <Hero />
       <WorkSection />
       <ExperienceSection />
+      <TestimonialsSection />
       <SkillsSection />
       <ContactSection />
     </>

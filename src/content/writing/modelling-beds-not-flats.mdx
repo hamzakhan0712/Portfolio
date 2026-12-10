@@ -1,0 +1,60 @@
+A co-living operator asked me to replace their spreadsheets. On the first call it was clear the usual property model would not fit: they rent **beds**, not flats. One room can hold three tenants, one free bed and three different rents, and each bed has its own move-in date, deposit and agreement end date.
+
+This post is about the decision that made the rest of the build simple: making the bed the unit of rent.
+
+## The usual model, and why it breaks
+
+Most property software stops at the unit you would put on a lease: a flat, or at best a room. Rent, deposit and status live there. For a co-living operator that forces special cases everywhere. A room is "partly occupied". Rent is an average that matches nobody's agreement. Finding a free bed means reading notes.
+
+## Three models instead of one
+
+Property, room and bed became separate models, and everything to do with money and occupancy moved down to the bed. A simplified sketch:
+
+```python
+class Room(models.Model):
+    property = models.ForeignKey(Property, on_delete=models.CASCADE)
+    number = models.CharField(max_length=20)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["property", "number"], name="unique_room_per_property"),
+        ]
+
+
+class BedSpace(models.Model):
+    room = models.ForeignKey(Room, on_delete=models.CASCADE, related_name="beds")
+    monthly_rent = models.DecimalField(max_digits=10, decimal_places=2)
+    deposit = models.DecimalField(max_digits=10, decimal_places=2)
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.AVAILABLE)
+```
+
+A room's occupancy is no longer stored anywhere. It is worked out from its beds, so it can never disagree with them. Pricing a shared room bed by bed needed no extra code at all.
+
+## Contracts are all or nothing
+
+Assigning a tenant changes two things at once: a new contract exists, and the bed is now occupied. If only one of those happens, the data is wrong in a way nobody notices until rent day.
+
+So the model checks first that neither the bed nor the tenant already has an active contract, and the contract and the bed's status are then written inside one `transaction.atomic` block:
+
+```python
+with transaction.atomic():
+    contract.save()
+    bed.status = BedSpace.Status.OCCUPIED
+    bed.save(update_fields=["status"])
+```
+
+If anything fails, neither change is kept.
+
+## Invitations hold a specific bed
+
+Staff do not invite a tenant to "the building". They invite a prospect to one free bed. The invitation carries a token that expires after seven days by default, and the bed is held as reserved meanwhile, so it cannot be offered to two people. When staff approve the prospect's details, the login is created and the contract follows.
+
+## What it bought
+
+Every later feature leaned on this model rather than working around it:
+
+- **Tenant portal:** shows one bed's agreement, amount due and next rent date.
+- **Landlord portal:** shows free beds and rent collected for their buildings only.
+- **Monthly rent:** a scheduled command generates it bed by bed from recurring schedules, with a `--dry-run` flag to check it first.
+
+The full write-up, with screens and feature clips, is in the [co-living platform case study](/work/coliving-platform).

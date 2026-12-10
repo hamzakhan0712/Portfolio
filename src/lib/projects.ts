@@ -25,6 +25,13 @@ export type Project = {
   product: string;
   code: { label: string; href?: string };
   live?: string;
+  /**
+   * Measured results from the client's own use, such as invoices issued or hours saved.
+   * Leave empty until the numbers are known; the section only shows when there are some.
+   */
+  outcomes?: { value: string; label: string }[];
+  /** A quote from the client, used only with their permission. */
+  testimonial?: { quote: string; name: string; role: string };
   stack: string[];
   highlights: string[];
   facts: { value: string; label: string }[];
@@ -383,14 +390,22 @@ export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
 }
 
+/**
+ * Where the videos are served from. Unset, they come from public/work. Set NEXT_PUBLIC_MEDIA_URL to a
+ * storage bucket (for example a Cloudflare R2 public URL) after running `npm run media:upload`, and the
+ * site loads every .mp4 from there with the same paths. Images and captions always stay on the site.
+ */
+export const mediaOrigin = (process.env.NEXT_PUBLIC_MEDIA_URL ?? "").replace(/\/$/, "");
+
 export function media(slug: string) {
   const base = `/work/${slug}`;
+  const video = `${mediaOrigin}${base}`;
   return {
     poster: getProject(slug)?.cover ?? `${base}/poster.jpg`,
-    preview: `${base}/preview.mp4`,
-    walkthrough: `${base}/walkthrough.mp4`,
+    preview: `${video}/preview.mp4`,
+    walkthrough: `${video}/walkthrough.mp4`,
     captions: `${base}/captions.vtt`,
     og: `${base}/og.png`,
-    clip: (name: string) => ({ src: `${base}/features/${name}.mp4`, poster: `${base}/features/${name}.jpg` }),
+    clip: (name: string) => ({ src: `${video}/features/${name}.mp4`, poster: `${base}/features/${name}.jpg` }),
   };
 }

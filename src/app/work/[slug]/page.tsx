@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Quote } from "lucide-react";
 
-import { GmailIcon } from "@/components/brand-icons";
+import { GitHubIcon, GmailIcon } from "@/components/brand-icons";
 import { Clips } from "@/components/case/clips";
 import { Gallery } from "@/components/case/gallery";
 import { Container } from "@/components/container";
@@ -53,8 +53,40 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
     portrait: project.portraitClips?.includes(c.name),
   }));
 
+  const url = `${site.url}/work/${slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${url}#work`,
+        name: project.title,
+        headline: project.title,
+        description: project.summary,
+        url,
+        image: `${site.url}${m.og}`,
+        keywords: project.stack.join(", "),
+        creator: { "@type": "Person", name: site.name, url: site.url },
+        ...(project.code.href ? { codeRepository: project.code.href } : {}),
+        ...(project.live ? { sameAs: project.live } : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+          { "@type": "ListItem", position: 2, name: "Work", item: `${site.url}/work` },
+          { "@type": "ListItem", position: 3, name: project.short, item: url },
+        ],
+      },
+    ],
+  };
+
   return (
     <article className="relative isolate pt-8 sm:pt-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <div aria-hidden className="dot-grid fade-mask absolute inset-x-0 top-0 -z-10 h-[520px]" />
 
       <Container>
@@ -72,6 +104,25 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               {project.title}
             </h1>
             <p className="mt-5 max-w-[60ch] text-lg leading-relaxed">{project.summary}</p>
+            {project.code.href || project.live ? (
+              <div className="mt-7 flex flex-wrap gap-3">
+                {project.code.href ? (
+                  <Button asChild variant="outline">
+                    <a href={project.code.href} target="_blank" rel="noreferrer">
+                      <GitHubIcon className="!size-[18px]" /> {project.code.label}
+                      <ArrowUpRight className="text-muted-foreground" />
+                    </a>
+                  </Button>
+                ) : null}
+                {project.live ? (
+                  <Button asChild>
+                    <a href={project.live} target="_blank" rel="noreferrer">
+                      Visit {project.live.replace(/^https?:\/\/(www\.)?/, "")} <ArrowUpRight />
+                    </a>
+                  </Button>
+                ) : null}
+              </div>
+            ) : null}
           </div>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-4 rounded-2xl border border-border/80 bg-card p-5 text-sm shadow-soft lg:col-span-4 lg:grid-cols-1">
             <Meta label="My role">{project.role}</Meta>
@@ -125,6 +176,45 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           ))}
         </ul>
 
+        {/* Results and client words, shown only once there are real ones */}
+        {project.outcomes?.length || project.testimonial ? (
+          <section aria-labelledby="results-title" className="mt-16">
+            <h2 id="results-title" className="mb-6 text-2xl font-semibold tracking-tight sm:text-[1.75rem]">
+              Results
+            </h2>
+            <div className="grid gap-3 sm:gap-4 lg:grid-cols-12">
+              {project.outcomes?.length ? (
+                <ul
+                  className={`grid gap-3 sm:grid-cols-2 sm:gap-4 ${project.testimonial ? "lg:col-span-7" : "lg:col-span-12 lg:grid-cols-4"}`}
+                >
+                  {project.outcomes.map((o) => (
+                    <li key={o.label} className="rounded-2xl border border-success/25 bg-success/10 px-6 py-5">
+                      <span className="block font-display text-3xl font-semibold tracking-tight text-foreground">
+                        {o.value}
+                      </span>
+                      <span className="mt-1 block text-sm">{o.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {project.testimonial ? (
+                <figure
+                  className={`flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-7 shadow-soft ${project.outcomes?.length ? "lg:col-span-5" : "lg:col-span-12"}`}
+                >
+                  <Quote aria-hidden className="size-6 text-primary" />
+                  <blockquote className="mt-3 text-lg leading-relaxed text-foreground">
+                    {project.testimonial.quote}
+                  </blockquote>
+                  <figcaption className="mt-5 text-sm">
+                    <span className="font-medium text-foreground">{project.testimonial.name}</span>,{" "}
+                    {project.testimonial.role}
+                  </figcaption>
+                </figure>
+              ) : null}
+            </div>
+          </section>
+        ) : null}
+
         {/* Story + aside */}
         <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="prose-case min-w-0 max-w-[68ch] lg:col-span-8">
@@ -174,7 +264,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           <PagerLink href={`/work/${next.slug}`} direction="Next" title={next.short} />
         </nav>
 
-        <div className="mt-4 flex flex-col items-start justify-between gap-4 rounded-2xl bg-primary px-7 py-6 text-white sm:flex-row sm:items-center">
+        <div className="mt-4 flex flex-col items-start justify-between gap-4 rounded-2xl bg-brand px-7 py-6 text-white sm:flex-row sm:items-center">
           <p className="font-display text-lg font-medium tracking-tight">Want to talk through how this was built?</p>
           <Button asChild variant="inverse">
             <a href={`mailto:${site.email}?subject=${encodeURIComponent(project.short)}`}>

@@ -57,14 +57,14 @@ export function WorkFilters({ value, onChange }: { value: Filter; onChange: (f: 
             onClick={() => onChange(o.id)}
             className={cn(
               "relative shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors duration-200",
-              active ? "text-background" : "text-body hover:text-foreground",
+              active ? "text-inverse-foreground dark:text-primary-foreground" : "text-body hover:text-foreground",
             )}
           >
             {active ? (
               <motion.span
                 layoutId="work-filter"
                 aria-hidden
-                className="absolute inset-0 rounded-full bg-foreground"
+                className="absolute inset-0 rounded-full bg-inverse dark:bg-primary"
                 transition={{ type: "spring", stiffness: 420, damping: 36 }}
               />
             ) : null}
@@ -73,7 +73,7 @@ export function WorkFilters({ value, onChange }: { value: Filter; onChange: (f: 
               <span
                 className={cn(
                   "rounded-full px-1.5 text-[0.6875rem] tabular-nums",
-                  active ? "bg-white/20 text-background" : "bg-secondary text-body",
+                  active ? "bg-white/20 text-inverse-foreground dark:text-primary-foreground" : "bg-secondary text-body",
                 )}
               >
                 {o.count}
@@ -86,7 +86,7 @@ export function WorkFilters({ value, onChange }: { value: Filter; onChange: (f: 
   );
 }
 
-export function WorkGrid({ filter }: { filter: Filter }) {
+export function WorkGrid({ filter, tileHeading }: { filter: Filter; tileHeading: "h2" | "h3" }) {
   const items = itemsFor(filter);
   return (
     <LayoutGroup>
@@ -105,7 +105,7 @@ export function WorkGrid({ filter }: { filter: Filter }) {
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className={cn("col-span-1 sm:col-span-2", span)}
             >
-              <ProjectTile project={project} variant={variant} />
+              <ProjectTile project={project} variant={variant} headingLevel={tileHeading} />
             </motion.li>
           ))}
         </AnimatePresence>
@@ -152,7 +152,7 @@ export function WorkExplorer({
           {aside}
         </div>
       </div>
-      <WorkGrid filter={filter} />
+      <WorkGrid filter={filter} tileHeading={headingLevel === "h1" ? "h2" : "h3"} />
     </>
   );
 }

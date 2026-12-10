@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { Container } from "@/components/container";
+import { GitHubActivity } from "@/components/github-activity";
 import { AlsoBuilt } from "@/components/home/sections";
 import { WorkExplorer } from "@/components/work-grid";
 
@@ -21,7 +22,8 @@ export default function WorkPage() {
           headingLevel="h1"
           intro="Backends, product apps and websites built for businesses in India and Germany. Each case study has a walkthrough video, short feature clips and the decisions behind the build."
         />
-        <AlsoBuilt />
+        <AlsoBuilt headingLevel="h2" />
+        <GitHubActivity headingLevel="h2" />
       </Container>
     </div>
   );

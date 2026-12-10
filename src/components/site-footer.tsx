@@ -5,7 +5,8 @@ import { Container } from "@/components/container";
 import { BackToTop, FooterCta } from "@/components/footer-extras";
 import { Logo } from "@/components/logo";
 import { projects } from "@/lib/projects";
-import { site } from "@/lib/site";
+import { now, site } from "@/lib/site";
+import { posts } from "@/lib/writing";
 
 const profiles = [
   { label: "GitHub", href: site.github, Icon: GitHubIcon },
@@ -19,7 +20,7 @@ export function SiteFooter() {
     <footer className="mt-14 print:hidden">
       <FooterCta />
 
-      <div className="mt-10 border-t border-border/80 bg-[#F5F5F4]">
+      <div className="mt-10 border-t border-border/80 bg-muted">
         <Container className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-[1.35fr_1fr_0.8fr_1.15fr] lg:gap-12">
           {/* Brand */}
           <div className="col-span-2 max-w-sm lg:col-span-1">
@@ -37,6 +38,14 @@ export function SiteFooter() {
               </span>
               {site.availability}
             </p>
+            {now ? (
+              <p className="mt-2 text-sm text-body">
+                Now:{" "}
+                <Link href={now.href} className="text-foreground underline-offset-4 hover:text-primary hover:underline">
+                  {now.text}
+                </Link>
+              </p>
+            ) : null}
             <ul className="mt-6 flex gap-2" aria-label="Profiles">
               {profiles.map(({ label, href, Icon }) => (
                 <li key={label}>
@@ -66,6 +75,7 @@ export function SiteFooter() {
           <FooterColumn title="Site">
             <FooterLink href="/">Home</FooterLink>
             <FooterLink href="/work">Work</FooterLink>
+            {posts.length ? <FooterLink href="/writing">Writing</FooterLink> : null}
             <FooterLink href="/#experience">Experience</FooterLink>
             <FooterLink href="/#skills">Skills</FooterLink>
             <FooterLink href="/#education">Education</FooterLink>

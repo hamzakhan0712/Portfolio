@@ -8,6 +8,7 @@ import { FileText, Menu, X } from "lucide-react";
 
 import { GitHubIcon, GmailIcon, LinkedInIcon, PhoneIcon, WhatsAppIcon } from "@/components/brand-icons";
 import { Logo } from "@/components/logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { nav, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -130,7 +131,7 @@ export function SiteHeader() {
                     <motion.span
                       layoutId="nav-pill"
                       aria-hidden
-                      className="absolute inset-0 rounded-full bg-foreground"
+                      className="absolute inset-0 rounded-full bg-inverse dark:bg-primary"
                       transition={{ type: "spring", stiffness: 420, damping: 36 }}
                     />
                   ) : null}
@@ -139,7 +140,7 @@ export function SiteHeader() {
                     aria-current={isActive ? (onHome ? "location" : "page") : undefined}
                     className={cn(
                       "relative z-10 block rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-200",
-                      isActive ? "text-background" : "text-body hover:text-foreground",
+                      isActive ? "text-inverse-foreground dark:text-primary-foreground" : "text-body hover:text-foreground",
                     )}
                   >
                     {item.label}
@@ -152,6 +153,7 @@ export function SiteHeader() {
 
         {/* Platforms and actions */}
         <div className="hidden items-center gap-2 lg:flex">
+          <ThemeToggle />
           <ul
             aria-label="Profiles"
             className="flex items-center gap-0.5 rounded-full border border-border/70 bg-card/70 p-1 shadow-soft backdrop-blur"
@@ -169,7 +171,7 @@ export function SiteHeader() {
                 </a>
                 <span
                   role="tooltip"
-                  className="pointer-events-none absolute top-full left-1/2 mt-2 -translate-x-1/2 translate-y-1 rounded-md bg-foreground px-2 py-1 text-xs font-medium whitespace-nowrap text-background opacity-0 shadow-lg transition-[opacity,transform] duration-150 group-focus-within/tip:translate-y-0 group-focus-within/tip:opacity-100 group-hover/tip:translate-y-0 group-hover/tip:opacity-100"
+                  className="pointer-events-none absolute top-full left-1/2 mt-2 -translate-x-1/2 translate-y-1 rounded-md bg-inverse dark:bg-primary px-2 py-1 text-xs font-medium whitespace-nowrap text-inverse-foreground dark:text-primary-foreground opacity-0 shadow-lg transition-[opacity,transform] duration-150 group-focus-within/tip:translate-y-0 group-focus-within/tip:opacity-100 group-hover/tip:translate-y-0 group-hover/tip:opacity-100"
                 >
                   {label}
                 </span>
@@ -196,26 +198,29 @@ export function SiteHeader() {
           </Button>
         </div>
 
-        <button
-          type="button"
-          className="grid size-10 place-items-center rounded-full border border-border/70 bg-card text-foreground shadow-soft lg:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={open ? "x" : "menu"}
-              initial={{ opacity: 0, rotate: -45 }}
-              animate={{ opacity: 1, rotate: 0 }}
-              exit={{ opacity: 0, rotate: 45 }}
-              transition={{ duration: 0.15 }}
-            >
-              {open ? <X className="size-5" /> : <Menu className="size-5" />}
-            </motion.span>
-          </AnimatePresence>
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle className="size-10" />
+          <button
+            type="button"
+            className="grid size-10 place-items-center rounded-full border border-border/70 bg-card text-foreground shadow-soft lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={open ? "x" : "menu"}
+                initial={{ opacity: 0, rotate: -45 }}
+                animate={{ opacity: 1, rotate: 0 }}
+                exit={{ opacity: 0, rotate: 45 }}
+                transition={{ duration: 0.15 }}
+              >
+                {open ? <X className="size-5" /> : <Menu className="size-5" />}
+              </motion.span>
+            </AnimatePresence>
+          </button>
+        </div>
       </div>
 
       {/* Reading progress on long pages */}

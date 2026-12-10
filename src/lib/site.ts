@@ -16,6 +16,13 @@ export const site = {
   source: "https://github.com/hamzakhan0712/Portfolio",
 } as const;
 
+/** What I'm working on right now. Update it when it changes; set to null to hide it. */
+export const now: { text: string; href: string; updated: string } | null = {
+  text: "Improving NOVEM, my open-source analytics engine for online stores",
+  href: "/work/novem",
+  updated: "December 2026",
+};
+
 /** Sections of the home page shown in the main navigation. Resume and email are separate actions. */
 export const nav = [
   { id: "work", href: "/#work", label: "Work" },

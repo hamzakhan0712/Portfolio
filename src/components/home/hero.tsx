@@ -73,7 +73,7 @@ export function Hero() {
           {/* Introduction */}
           <Tile className="flex flex-col justify-between p-7 sm:p-10 md:col-span-8">
             <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-success/20 bg-[#F0FDF4] px-3 py-1 text-[0.8125rem] font-medium text-success">
+              <p className="inline-flex items-center gap-2 rounded-full border border-success/20 bg-success/10 px-3 py-1 text-[0.8125rem] font-medium text-success">
                 <span className="relative flex size-2">
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-success/50" />
                   <span className="relative inline-flex size-2 rounded-full bg-success" />
@@ -137,7 +137,7 @@ export function Hero() {
               sizes="(min-width: 768px) 33vw, 100vw"
               className="object-cover object-top"
             />
-            <div className="absolute inset-x-3 bottom-3 rounded-xl bg-white/92 px-4 py-3 backdrop-blur-sm">
+            <div className="absolute inset-x-3 bottom-3 rounded-xl bg-card/92 px-4 py-3 backdrop-blur-sm">
               <p className="font-display text-[0.9375rem] font-semibold tracking-tight text-foreground">{site.name}</p>
               <p className="text-[0.8125rem] text-body">
                 {site.role}, {site.location}

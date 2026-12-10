@@ -17,12 +17,16 @@ export type TileVariant = "feature" | "standard" | "compact";
 export function ProjectTile({
   project,
   variant,
+  headingLevel = "h3",
   className,
 }: {
   project: Project;
   variant: TileVariant;
+  /** h2 when the grid sits directly under the page's h1, as on /work. */
+  headingLevel?: "h2" | "h3";
   className?: string;
 }) {
+  const Heading = headingLevel;
   const m = media(project.slug);
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -104,14 +108,14 @@ export function ProjectTile({
         )}
       >
         <p className="text-[0.8125rem] text-muted-foreground">{project.kind}</p>
-        <h3
+        <Heading
           className={cn(
             "mt-1.5 font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary",
             feature ? "text-2xl leading-tight sm:text-[2rem]" : compact ? "text-[1.0625rem]" : "text-xl",
           )}
         >
           {feature ? project.title : project.short}
-        </h3>
+        </Heading>
         <p
           className={cn(
             "mt-2 leading-relaxed text-body",

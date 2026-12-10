@@ -140,10 +140,10 @@ export default function ResumePage() {
 
         <p className="mt-6 text-sm text-muted-foreground print:hidden">
           Prefer to talk? Email{" "}
-          <a href={`mailto:${site.email}`} className="text-primary hover:underline">
+          <a href={`mailto:${site.email}`} className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">
             {site.email}
           </a>{" "}
-          or see the <Link href="/work" className="text-primary hover:underline">case studies</Link> for the
+          or see the <Link href="/work" className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">case studies</Link> for the
           detail behind each project.
         </p>
       </Container>

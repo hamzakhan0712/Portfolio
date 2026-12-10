@@ -9,26 +9,29 @@ import {
   FileText,
   GraduationCap,
   MapPin,
+  Quote,
   Trophy,
 } from "lucide-react";
 
 import { GitHubIcon, GmailIcon, LinkedInIcon, PhoneIcon, WhatsAppIcon } from "@/components/brand-icons";
 import { Container, SectionHeading } from "@/components/container";
 import { CopyEmail } from "@/components/copy-email";
+import { MessageComposer } from "@/components/message-composer";
+import { GitHubActivity } from "@/components/github-activity";
 import { WorkExplorer } from "@/components/work-grid";
 import { Button } from "@/components/ui/button";
 import { getProject, media, otherWork, projects } from "@/lib/projects";
 import { resumePdf, resumeUpdated } from "@/lib/resume";
 import { cn } from "@/lib/utils";
-import { achievements, coreSkills, education, experience, site, skills } from "@/lib/site";
+import { achievements, coreSkills, education, experience, now, site, skills } from "@/lib/site";
 
 /** Smaller projects that have no case study, shown as a quiet list under the grid. */
-export function AlsoBuilt() {
+export function AlsoBuilt({ headingLevel: H = "h3" }: { headingLevel?: "h2" | "h3" }) {
   return (
     <section aria-labelledby="also-built" className="mt-12">
-      <h3 id="also-built" className="text-sm font-medium text-muted-foreground">
+      <H id="also-built" className="text-sm font-medium text-muted-foreground">
         Also built
-      </h3>
+      </H>
       <ul className="mt-3 divide-y divide-border/70 border-y border-border/70">
         {otherWork.map((w) => (
           <li key={w.title}>
@@ -71,6 +74,7 @@ export function WorkSection() {
           }
         />
         <AlsoBuilt />
+        <GitHubActivity />
       </Container>
     </section>
   );
@@ -97,6 +101,21 @@ export function ExperienceSection() {
               </div>
             ))}
           </dl>
+          {now ? (
+            <Link
+              href={now.href}
+              className="group mt-6 flex gap-3 rounded-xl border border-border/80 bg-card p-4 shadow-soft transition-colors hover:border-primary/40"
+            >
+              <span className="relative mt-1.5 flex size-2 shrink-0">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary/50 motion-reduce:animate-none" />
+                <span className="relative inline-flex size-2 rounded-full bg-primary" />
+              </span>
+              <span className="text-sm">
+                <span className="block text-muted-foreground">Now, {now.updated}</span>
+                <span className="mt-0.5 block font-medium text-foreground group-hover:text-primary">{now.text}</span>
+              </span>
+            </Link>
+          ) : null}
           <Link
             href="/resume"
             className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
@@ -146,15 +165,19 @@ export function ExperienceSection() {
                 </header>
 
                 <dl className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-body">
-                  <div className="flex items-center gap-1.5">
+                  <div>
                     <dt className="sr-only">Type</dt>
-                    <Briefcase aria-hidden className="size-4 text-muted-foreground" />
-                    <dd>{role.type}</dd>
+                    <dd className="flex items-center gap-1.5">
+                      <Briefcase aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+                      {role.type}
+                    </dd>
                   </div>
-                  <div className="flex items-center gap-1.5">
+                  <div>
                     <dt className="sr-only">Location</dt>
-                    <MapPin aria-hidden className="size-4 text-muted-foreground" />
-                    <dd>{role.place}</dd>
+                    <dd className="flex items-center gap-1.5">
+                      <MapPin aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+                      {role.place}
+                    </dd>
                   </div>
                 </dl>
 
@@ -216,6 +239,40 @@ export function ExperienceSection() {
             </li>
           ))}
         </ol>
+      </Container>
+    </section>
+  );
+}
+
+/** Client quotes from the case studies. Renders nothing until at least one project has a testimonial. */
+export function TestimonialsSection() {
+  const quotes = projects.filter((p) => p.testimonial);
+  if (!quotes.length) return null;
+  return (
+    <section aria-labelledby="testimonials-title" className="py-16 sm:py-20">
+      <Container>
+        <SectionHeading id="testimonials-title" title="What clients say" />
+        <ul className="grid gap-3 sm:gap-4 md:grid-cols-2">
+          {quotes.map((p) => (
+            <li key={p.slug}>
+              <figure className="flex h-full flex-col rounded-2xl border border-border/80 bg-card p-7 shadow-soft sm:p-8">
+                <Quote aria-hidden className="size-6 text-primary" />
+                <blockquote className="mt-3 flex-1 text-lg leading-relaxed text-foreground">
+                  {p.testimonial!.quote}
+                </blockquote>
+                <figcaption className="mt-6 flex flex-wrap items-end justify-between gap-3 border-t border-border/70 pt-5 text-sm">
+                  <span>
+                    <span className="block font-medium text-foreground">{p.testimonial!.name}</span>
+                    <span className="block text-body">{p.testimonial!.role}</span>
+                  </span>
+                  <Link href={`/work/${p.slug}`} className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline">
+                    {p.short} case study <ArrowRight className="size-4" />
+                  </Link>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );
@@ -324,7 +381,7 @@ export function SkillsSection() {
           </div>
 
           {/* Recognition */}
-          <div className="flex flex-col rounded-2xl bg-foreground p-6 text-background sm:p-8 lg:col-span-5">
+          <div className="flex flex-col rounded-2xl bg-inverse p-6 text-inverse-foreground sm:p-8 lg:col-span-5">
             <div className="flex items-center gap-3">
               <span className="grid size-9 place-items-center rounded-xl bg-white/10 text-amber-300">
                 <Trophy aria-hidden className="size-5" />
@@ -357,7 +414,7 @@ export function ContactSection() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="pt-16 sm:pt-20">
       <Container className="grid gap-3 sm:gap-4 lg:grid-cols-12">
-        <div className="relative flex flex-col overflow-hidden rounded-2xl bg-primary p-7 text-white sm:p-12 lg:col-span-7">
+        <div className="relative flex flex-col overflow-hidden rounded-2xl bg-brand p-7 text-white sm:p-12 lg:col-span-7">
           <div
             aria-hidden
             className="absolute inset-0 opacity-25 [background-image:radial-gradient(rgb(255_255_255/0.5)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_left,black,transparent_70%)]"
@@ -392,19 +449,17 @@ export function ContactSection() {
 
             <div className="mt-auto pt-10">
             <dl className="grid gap-4 border-t border-white/15 pt-6 text-sm sm:grid-cols-2">
-              <div className="flex items-start gap-2.5">
-                <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-indigo-200" />
-                <div>
-                  <dt className="text-indigo-200">Based in</dt>
-                  <dd className="font-medium text-white">{site.location}, India</dd>
-                </div>
+              <div>
+                <dt className="flex items-center gap-2.5 text-indigo-200">
+                  <MapPin aria-hidden className="size-4 shrink-0" /> Based in
+                </dt>
+                <dd className="pl-[26px] font-medium text-white">{site.location}, India</dd>
               </div>
-              <div className="flex items-start gap-2.5">
-                <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-indigo-200" />
-                <div>
-                  <dt className="text-indigo-200">Time zone</dt>
-                  <dd className="font-medium text-white">IST, UTC+5:30</dd>
-                </div>
+              <div>
+                <dt className="flex items-center gap-2.5 text-indigo-200">
+                  <Clock aria-hidden className="size-4 shrink-0" /> Time zone
+                </dt>
+                <dd className="pl-[26px] font-medium text-white">IST, UTC+5:30</dd>
               </div>
             </dl>
             </div>
@@ -442,7 +497,7 @@ export function ContactSection() {
           <a
             href={resumePdf}
             download="Hamza-Khan-Resume.pdf"
-            className="group flex items-center gap-4 rounded-2xl bg-foreground p-5 text-background transition-colors hover:bg-foreground/90 sm:px-6"
+            className="group flex items-center gap-4 rounded-2xl bg-inverse p-5 text-inverse-foreground transition-colors hover:bg-inverse/90 sm:px-6"
           >
             <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/10">
               <FileText aria-hidden className="size-5 text-white" />
@@ -453,6 +508,19 @@ export function ContactSection() {
             </span>
             <Download aria-hidden className="size-5 shrink-0 text-white/70 transition-transform group-hover:translate-y-0.5" />
           </a>
+        </div>
+
+        <div className="rounded-2xl border border-border/80 bg-card p-6 shadow-soft sm:p-8 lg:col-span-12">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
+            <div>
+              <h3 className="text-xl font-semibold tracking-tight">Write me a message</h3>
+              <p className="mt-2 leading-relaxed text-body">
+                Prefer a form? Pick a topic, add a few lines, and it opens in your email app ready
+                to send.
+              </p>
+            </div>
+            <MessageComposer email={site.email} />
+          </div>
         </div>
       </Container>
     </section>

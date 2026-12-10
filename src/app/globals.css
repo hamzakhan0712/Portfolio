@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Dark mode follows a .dark class on <html>, set before paint by the script in layout.tsx. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
   Palette, 60-30-10:
   60  warm off-white canvas   #FAFAF9
@@ -19,16 +22,57 @@
   --secondary: #e7e5e4;
   --secondary-foreground: #18181b;
   --muted: #f5f5f4;
-  --muted-foreground: #71717a;
+  --muted-foreground: #66666e;
   --accent: #eef2ff;
   --accent-foreground: #4338ca;
   --body: #52525b;
-  --success: #15803d;
+  --success: #166534;
   --destructive: #dc2626;
   --border: #d6d3d1;
   --input: #d6d3d1;
   --ring: #4f46e5;
   --radius: 0.875rem;
+  /* Dark tiles on the light page (recognition, resume download, active pills). */
+  --inverse: #18181b;
+  --inverse-foreground: #fafaf9;
+  /* Large indigo panels with white text keep this colour in both themes. */
+  --brand: #4f46e5;
+  --dot: rgb(24 24 27 / 0.11);
+  --selection: #c7d2fe;
+  color-scheme: light;
+}
+
+/* Screen only, so printing (the resume) always uses the light palette. */
+@media screen {
+  .dark {
+    --background: #111113;
+    --foreground: #f4f4f5;
+    --card: #19191c;
+    --card-foreground: #f4f4f5;
+    --popover: #19191c;
+    --popover-foreground: #f4f4f5;
+    /* Lighter indigo so links read on dark surfaces; buttons on it use dark text. */
+    --primary: #8b93ff;
+    --primary-hover: #a5abff;
+    --primary-foreground: #111113;
+    --secondary: #27272b;
+    --secondary-foreground: #f4f4f5;
+    --muted: #161618;
+    --muted-foreground: #8e8e98;
+    --accent: #1f1d3d;
+    --accent-foreground: #a5b4fc;
+    --body: #b4b4bd;
+    --success: #4ade80;
+    --destructive: #f87171;
+    --border: #2e2e33;
+    --input: #2e2e33;
+    --ring: #818cf8;
+    --inverse: #232328;
+    --inverse-foreground: #fafaf9;
+    --dot: rgb(255 255 255 / 0.07);
+    --selection: #3730a3;
+    color-scheme: dark;
+  }
 }
 
 @theme inline {
@@ -53,6 +97,9 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-inverse: var(--inverse);
+  --color-brand: var(--brand);
+  --color-inverse-foreground: var(--inverse-foreground);
 
   --radius-sm: calc(var(--radius) - 6px);
   --radius-md: calc(var(--radius) - 4px);
@@ -94,8 +141,8 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: #c7d2fe;
-    color: #18181b;
+    background: var(--selection);
+    color: var(--foreground);
   }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -106,7 +153,7 @@
 
 /* The canvas texture: a faint dot grid, fading out toward the bottom of the hero. */
 .dot-grid {
-  background-image: radial-gradient(rgb(24 24 27 / 0.11) 1px, transparent 1px);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 .fade-mask {
