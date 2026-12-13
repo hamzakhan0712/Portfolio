@@ -35,6 +35,6 @@ Lifetime value uses BG/NBD and Gamma-Gamma through `lifetimes`, baskets use Apri
 
 Questions are answered with retrieval over a cached summary of the store's own data, using a local Ollama model. When Ollama is not running, the engine falls back to rule-based answers instead of an error.
 
-### Quality gates in CI
+### Linting and tests
 
-CI runs Ruff and pytest on the engine, and ESLint and Vitest on the interface.
+Ruff lints and formats the engine, and ESLint checks the interface. pytest covers the assistant's accuracy and its feedback loop; wider tests for imports and the metrics are next.

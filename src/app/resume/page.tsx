@@ -12,7 +12,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "Resume of Hamza Khan, Python backend engineer in Thane, Mumbai: Django, FastAPI and PostgreSQL, 2.5+ years shipping production software.",
+    "Resume of Hamza Khan, backend engineer in Thane, Mumbai: Django, FastAPI and PostgreSQL, 2.5+ years building billing, CRM and property-management systems.",
   alternates: { canonical: "/resume" },
 };
 
@@ -90,9 +90,13 @@ export default function ResumePage() {
               {resume.projects.map((p) => (
                 <div key={p.name} className="break-inside-avoid">
                   <p>
-                    <Link href={p.href} className="font-semibold text-foreground hover:text-primary">
-                      {p.name}
-                    </Link>
+                    {p.href ? (
+                      <Link href={p.href} className="font-semibold text-foreground hover:text-primary">
+                        {p.name}
+                      </Link>
+                    ) : (
+                      <span className="font-semibold text-foreground">{p.name}</span>
+                    )}
                     <span className="text-muted-foreground">. {p.meta}</span>
                   </p>
                   <Bullets items={p.bullets} />

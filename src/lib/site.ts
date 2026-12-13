@@ -4,8 +4,8 @@ export const site = {
   location: "Thane, Mumbai",
   url: "https://www.hamza.social",
   description:
-    "Hamza Khan is a Python backend engineer in Thane, Mumbai. He builds Django and FastAPI systems for businesses in India and Germany: the data model, the APIs and the rules that keep them correct.",
-  availability: "Open to backend and Python roles, in Mumbai or remote",
+    "Hamza Khan is a Python backend engineer in Thane, Mumbai. He builds the backend of business software for clients in India and Germany: GST billing, sales CRM, property management and analytics in Django, FastAPI and PostgreSQL.",
+  availability: "Open to backend roles in B2B and fintech SaaS, in Mumbai or remote",
   email: "hamza81khan81@gmail.com",
   phone: "+91 91379 66960",
   phoneHref: "tel:+919137966960",
@@ -84,7 +84,7 @@ export const experience: Role[] = [
 ];
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Languages", items: ["Python", "SQL", "TypeScript", "JavaScript"] },
+  { group: "Languages", items: ["Python", "SQL", "TypeScript", "JavaScript", "C#"] },
   {
     group: "Backend",
     items: ["Django", "Django REST Framework", "FastAPI", "Flask", "Django Channels", "WebSockets"],
@@ -94,7 +94,7 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Quality", items: ["pytest", "Playwright", "Ruff", "GitHub Actions"] },
   {
     group: "Shipping",
-    items: ["Gunicorn", "Cloudflare Workers", "D1 and R2", "Vercel", "PyInstaller", "Electron", "Tauri"],
+    items: ["Gunicorn", "Cloudflare Workers", "D1 and R2", "Vercel", "PyInstaller", "Electron", "Tauri", ".NET and Blazor Hybrid"],
   },
   { group: "Frontend", items: ["React", "Next.js", "Astro", "Tailwind CSS"] },
 ];

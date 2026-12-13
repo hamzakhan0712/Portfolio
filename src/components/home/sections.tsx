@@ -93,7 +93,7 @@ export function ExperienceSection() {
             {[
               ["Based in", site.location],
               ["Clients in", "India and Germany"],
-              ["Looking for", "Backend and Python roles"],
+              ["Looking for", "Backend roles in B2B and fintech SaaS"],
             ].map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 py-3">
                 <dt className="text-muted-foreground">{k}</dt>
