@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 import { ArrowUp, FileText } from "lucide-react";
 
 import { GmailIcon } from "@/components/brand-icons";
+import { EmailLink } from "@/components/email-link";
 import { Container } from "@/components/container";
 import { Button } from "@/components/ui/button";
-import { site } from "@/lib/site";
 
 /**
  * A short call to action above the footer. The home page already ends with a full contact
@@ -30,9 +30,9 @@ export function FooterCta() {
         </div>
         <div className="flex shrink-0 flex-wrap gap-3">
           <Button asChild size="lg" variant="inverse">
-            <a href={`mailto:${site.email}`}>
+            <EmailLink>
               <GmailIcon className="!size-[18px]" /> Email me
-            </a>
+            </EmailLink>
           </Button>
           <Button
             asChild

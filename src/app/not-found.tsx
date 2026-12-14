@@ -3,10 +3,10 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { GmailIcon } from "@/components/brand-icons";
+import { EmailLink } from "@/components/email-link";
 import { Container } from "@/components/container";
 import { Button } from "@/components/ui/button";
 import { media, projects } from "@/lib/projects";
-import { site } from "@/lib/site";
 
 const suggested = ["novem", "coliving-platform", "sk-trading-billing"];
 
@@ -61,9 +61,9 @@ export default function NotFound() {
 
       <p className="mt-10 flex flex-wrap items-center gap-2 text-sm text-body">
         Looking for something specific?
-        <a href={`mailto:${site.email}`} className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline">
+        <EmailLink className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline">
           <GmailIcon className="size-4" /> Email me
-        </a>
+        </EmailLink>
       </p>
     </Container>
   );

@@ -9,6 +9,7 @@ import { Gallery } from "@/components/case/gallery";
 import { Container } from "@/components/container";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { EmailLink } from "@/components/email-link";
 import { getProject, media, projects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
@@ -267,9 +268,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         <div className="mt-4 flex flex-col items-start justify-between gap-4 rounded-2xl bg-brand px-7 py-6 text-white sm:flex-row sm:items-center">
           <p className="font-display text-lg font-medium tracking-tight">Want to talk through how this was built?</p>
           <Button asChild variant="inverse">
-            <a href={`mailto:${site.email}?subject=${encodeURIComponent(project.short)}`}>
+            <EmailLink subject={project.short}>
               <GmailIcon className="!size-[18px]" /> Email me
-            </a>
+            </EmailLink>
           </Button>
         </div>
       </Container>

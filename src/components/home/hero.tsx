@@ -8,6 +8,7 @@ import { FileText } from "lucide-react";
 import { GitHubIcon, GmailIcon, LinkedInIcon, WhatsAppIcon } from "@/components/brand-icons";
 import { Container } from "@/components/container";
 import { Button } from "@/components/ui/button";
+import { EmailLink } from "@/components/email-link";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -103,9 +104,9 @@ export function Hero() {
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="outline">
-                  <a href={`mailto:${site.email}`}>
+                  <EmailLink>
                     <GmailIcon className="!size-[18px]" /> Email me
-                  </a>
+                  </EmailLink>
                 </Button>
                 <ul className="ml-1 flex items-center gap-2" aria-label="Profiles">
                   {profiles.map(({ label, href, Icon }) => (

@@ -10,6 +10,7 @@ import { GitHubIcon, GmailIcon, LinkedInIcon, PhoneIcon, WhatsAppIcon } from "@/
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
+import { EmailLink } from "@/components/email-link";
 import { nav, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -189,12 +190,12 @@ export function SiteHeader() {
             </Link>
           </Button>
           <Button asChild size="sm" className="h-9 rounded-full pr-4 pl-1.5">
-            <a href={`mailto:${site.email}`} title={site.email}>
+            <EmailLink>
               <span className="grid size-6 place-items-center rounded-full bg-white">
                 <GmailIcon className="!size-3.5" />
               </span>
               Email me
-            </a>
+            </EmailLink>
           </Button>
         </div>
 
@@ -274,12 +275,12 @@ export function SiteHeader() {
                   </Link>
                 </Button>
                 <Button asChild size="lg" className="rounded-xl">
-                  <a href={`mailto:${site.email}`}>
+                  <EmailLink>
                     <span className="grid size-6 place-items-center rounded-full bg-white">
                       <GmailIcon className="!size-3.5" />
                     </span>
                     Email me
-                  </a>
+                  </EmailLink>
                 </Button>
               </div>
 

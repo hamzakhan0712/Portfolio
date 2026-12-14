@@ -20,6 +20,7 @@ import { MessageComposer } from "@/components/message-composer";
 import { GitHubActivity } from "@/components/github-activity";
 import { WorkExplorer } from "@/components/work-grid";
 import { Button } from "@/components/ui/button";
+import { EmailLink } from "@/components/email-link";
 import { getProject, media, otherWork, projects } from "@/lib/projects";
 import { resumePdf, resumeUpdated } from "@/lib/resume";
 import { cn } from "@/lib/utils";
@@ -439,9 +440,9 @@ export function ContactSection() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button asChild size="lg" variant="inverse">
-                <a href={`mailto:${site.email}`}>
+                <EmailLink>
                   <GmailIcon className="!size-[18px]" /> Email me
-                </a>
+                </EmailLink>
               </Button>
               <CopyEmail email={site.email} />
             </div>
